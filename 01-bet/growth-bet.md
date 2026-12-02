@@ -4,25 +4,30 @@
 
 ## Growth hypothesis
 
-_FinWise's biggest growth problem, and the bet you'd test first as IF, THEN, BECAUSE._
+I think Finwise's biggest growth problem is clearly at the conversion step. It seems to suggest that the actual product has no real or diversified value for continued use that might get a user to pay for it.
 
-- **IF:** _the change you'd make._
-- **THEN:** _the metric that moves, and by how much._
-- **BECAUSE:** _the assumption behind it._
-- **MEASURED WITH:** _the method, timeframe, primary metric and guardrail._
+- **IF:** we prompt new trial users during setup to import the business's financial data
+- **THEN:** the share of trial users who import data will rise from ~40% to 55%, and trial → paid conversion will rise from 2% to 3%,
+- **BECAUSE:** importing data is the gateway to the Aha moment and getting value out of the product
+- **MEASURED WITH:** an A/B test of new trial users over 4–6 weeks (one full trial cycle). Primary: import rate. Secondary: trial → paid. Leading: % of trials that upload their data. Guardrail: trial setup completion
 
-_Working notes: your evidence, the pattern that surprised you, the biggest drop-off stage, and what the data told you._
+_Working notes: Evidence: - Given it's a reverse trial, users have access to everything but don't convert which suggests there isn't a ton of initial value.
+- Even users who do convert, overwhelmingly churn after a year. Pattern that surprised me: Even when engagement goes up, conversion and retention still drop. Most people never get to the point where the trial is "worth it" -- so we need to focus on that. Biggest drop-off: Activation. Against the data: Challenged. What the data told me: My hunch was right that users aren't getting enough value, but the data puts the problem at activation, not conversion. Trial → paid is flat at ~2% no matter how traffic or engagement changes, and only 30–45% of users import their data, which is the step FinWise's value depends on. Most trial users never get far enough to feel what they'd be paying for._
 
 _____
 
 ## The bet
 
-_Where you focus, and what you're deliberately NOT doing._
+Where we'll focus first is on interventions that help users upload their data. Specifically, activation: helping trial users import their data, since only 30–45% do today and FinWise has no value without it.
+
+**Not doing:** I'm not going after increasing acquisition, referrals, or retention until we can find value for the product for trial users.
 
 _____
 
 ## Growth loop
 
-_The growth loop you'd test first, and why._
+**Loop type:** Collaboration
+
+I’m experimenting with a Collaboration loop because it'll allow others (like an accountant) to help me fill out my data so that i can be activated.
 
 _____
