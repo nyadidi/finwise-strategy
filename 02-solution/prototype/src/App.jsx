@@ -2,15 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Alert, Anchor, Badge, Box, Button, Card, Container, Divider, Group, Loader, Paper,
   PasswordInput, Progress, SegmentedControl, Select, SimpleGrid, Stack, Stepper,
-  Switch, Table, Text, TextInput, ThemeIcon, Title,
+  Switch, Table, Tabs, Text, TextInput, ThemeIcon, Title,
 } from '@mantine/core';
 import { INDUSTRIES, PRODUCTS, SHOP, TOTALS, money, pct } from './data.js';
+import { SEED_GOALS, progressOf } from './goalData.js';
+import { Goals, GoalsSummary } from './Goals.jsx';
 
 export default function App() {
-  // #connect and #breakdown jump straight to screens 2 and 3 with a demo user (for screenshots and sharing).
-  const hashStep = { '#connect': 1, '#breakdown': 2 }[window.location.hash];
+  // #connect, #breakdown and #goals jump straight to those screens with a demo user (for screenshots and sharing).
+  const hashStep = { '#connect': 1, '#breakdown': 2, '#goals': 3 }[window.location.hash];
   const demo = hashStep !== undefined;
   const [step, setStep] = useState(demo ? hashStep : 0);
+  const [goals, setGoals] = useState(SEED_GOALS);
   const [user, setUser] = useState(
     demo
       ? { name: 'Maya Chen', email: 'maya@harborandpine.com', industry: INDUSTRIES[0] }
@@ -31,18 +34,47 @@ export default function App() {
             {step > 0 && <Badge variant="light" color="teal">Premium trial · 14 days left</Badge>}
           </Group>
         </Container>
+        {step >= 2 && (
+          <Container size="md">
+            <Tabs
+              value={step === 3 ? 'goals' : 'breakdown'}
+              onChange={(v) => setStep(v === 'goals' ? 3 : 2)}
+              color="teal"
+              styles={{ list: { borderBottom: 'none' }, tab: { fontSize: 15, fontWeight: 600, padding: '12px 18px' } }}
+            >
+              <Tabs.List>
+                <Tabs.Tab value="breakdown" leftSection={<Text span size="md">▤</Text>}>Profit breakdown</Tabs.Tab>
+                <Tabs.Tab
+                  value="goals"
+                  leftSection={<Text span size="md">◎</Text>}
+                  rightSection={<Badge size="sm" circle color="teal">{goals.filter((g) => progressOf(g) < 100).length}</Badge>}
+                >
+                  Goals
+                </Tabs.Tab>
+              </Tabs.List>
+            </Tabs>
+          </Container>
+        )}
       </Box>
 
       <Container size="md" pt="lg">
-        <Stepper active={step} onStepClick={setStep} size="sm" mb="xl" allowNextStepsSelect={false}>
-          <Stepper.Step label="Create account" />
-          <Stepper.Step label="Connect your data" />
-          <Stepper.Step label="Your profit breakdown" />
-        </Stepper>
+        {step <= 1 && (
+          <Stepper active={step} onStepClick={setStep} size="sm" mb="xl" allowNextStepsSelect={false}>
+            <Stepper.Step label="Create account" />
+            <Stepper.Step label="Connect your data" />
+            <Stepper.Step label="Your profit breakdown" />
+          </Stepper>
+        )}
 
         {step === 0 && <SignUp onDone={(u) => { setUser(u); setStep(1); }} />}
         {step === 1 && <Connect user={user} onDone={() => setStep(2)} />}
-        {step === 2 && <Dashboard user={user} onRestart={() => setStep(0)} />}
+        {step === 2 && (
+          <Dashboard
+            user={user} onRestart={() => setStep(0)}
+            goalsSummary={<GoalsSummary goals={goals} onOpen={() => setStep(3)} />}
+          />
+        )}
+        {step === 3 && <Goals goals={goals} setGoals={setGoals} />}
       </Container>
     </Box>
   );
@@ -217,7 +249,7 @@ const SORTS = {
   revenue: { label: 'Revenue', value: (p) => p.revenue, fmt: (p) => money(p.revenue) },
 };
 
-function Dashboard({ user, onRestart }) {
+function Dashboard({ user, onRestart, goalsSummary }) {
   const [sort, setSort] = useState('profit');
   const [weekly, setWeekly] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -301,6 +333,8 @@ function Dashboard({ user, onRestart }) {
         </Table>
         <Text size="xs" c="dimmed" mt="xs">Tap a product to see its numbers.</Text>
       </Paper>
+
+      {goalsSummary}
 
       <Paper p="md" withBorder>
         <Group justify="space-between" wrap="nowrap">
