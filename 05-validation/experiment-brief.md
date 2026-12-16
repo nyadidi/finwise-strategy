@@ -4,27 +4,32 @@
 
 ## Method
 
-_The test design (A/B, Multi-Armed Bandit, Holdout, Geo or Switchback) and why it fits your hypothesis._
+**Method:** A/B Test
+
+**Why:** This method fits because FinWise trial users are separate businesses with their own private data, so one user's experience doesn't affect another's (no spillover, no need for Geo or Switchback). The change is one clear variable, goal-setting on or off, and the effect shows up within the trial window, so we don't need a long-running Holdout. A standard A/B test gives the cleanest causal read.
 
 _____
 
 ## Hypothesis + primary metric
 
-_If we change X for Y users, we expect to see Z._
+If we enable users to set a goal for users who have imported their data, we expect to see more of them to return in week 2 of their trial.
 
-_Your primary metric and your success threshold._
+**Primary metric:** % of imported trial users who return in week 2
+
+**Success threshold:** A 30% relative increase in week-2 return rate among imported trial users vs control (e.g. 40% → 52%), measured over ~2.5 months of enrollment. Anything below 30% is a Modest Win → iterate.
 
 _____
 
 ## Guardrail + read date
 
-- **Guardrail:** _the metric that must not get worse, and by how much._
-- **Read date:** _when you'll read the results, set before you start._
+- **Guardrail:** Trial-to-paid conversion in the test group must not fall below control. With only ~2% converting, it's read directionally. Any drop gets investigated before shipping.
+- **Read date:** 3 months after launch, no earlier: about 10 weeks to enroll ~260 imported trial users per group, plus 2 weeks for the last group to reach week 2. Covers multiple full weekly cycles. Avoid a window that straddles a holiday rush.
 
 _____
 
 ## Next moves
 
-_Your next move if it clears your threshold, and if it doesn't._
+- **If it clears your threshold:** Ship the feature! Roll it out to all users
+- **If it doesn't:** If few people set goals, the problem is discovery or the prompt, not the idea, so I would iterate on that. If they set goals and still don't come back, goals aren't the hook.
 
 _____
