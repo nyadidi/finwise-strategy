@@ -1,6 +1,6 @@
 # FinWise, A Product-Led Growth Strategy
 
-> _(one-line growth thesis)_
+> Show owners their profit. Then help them grow it.
 
 Noa Yadidi · Product Experimentation · December 2026
 
@@ -25,11 +25,11 @@ This repo is my final project for the **Product Experimentation Certification**,
 
 ## The Story
 
-**Growth thesis:** _one line, the through-line from bet to model._
+**Growth thesis:** FinWise can grow without relying on paid ads by getting small business owners to act on what their own numbers tell them, so they see it pay off, keep coming back, and pay when they want more.
 
-- **One friction.** _the hard part; what fought you._
-- **One Aha.** _the moment the strategy clicked._
-- **Takeaways.** _what stuck about experimentation as a system._
+- **One friction.** The hardest part was finding sharp insights with limited knowledge of the actual product. Picking the right metrics, ones that would really drive the North Star, felt like the trickiest and most important part. I work on habit, engagement and retention for subscribers, so thinking about activation and pricing was new to me, and really interesting.
+- **One Aha.** We're all growth PMs! I don't work on monetization strategy day to day, but this course gave me the fundamentals to push outside my comfort zone and think about how our work extends to new subscribers and prospects, too.
+- **Takeaways.** I'll keep working on how I frame experiments and hypotheses. Even during the course, I've been writing experiment briefs at work, and it has really changed how I think about what we're trying to prove and how we're going to prove it. Having that practice has been valuable.
 
 ---
 

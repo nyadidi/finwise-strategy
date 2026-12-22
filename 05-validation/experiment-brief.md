@@ -12,9 +12,9 @@ _____
 
 ## Hypothesis + primary metric
 
-If we enable users to set a goal for users who have imported their data, we expect to see more of them to return in week 2 of their trial.
+If we enable goal-setting for trial users who have imported their data, we expect more of them to return in week 2 of their trial.
 
-**Primary metric:** % of imported trial users who return in week 2
+**Primary metric:** % of imported trial users who return in week 2. We measure week-2 return instead of goal-setting rate because the control group can't set goals, so that rate would be 0% by design.
 
 **Success threshold:** A 30% relative increase in week-2 return rate among imported trial users vs control (e.g. 40% → 52%), measured over ~2.5 months of enrollment. Anything below 30% is a Modest Win → iterate.
 
